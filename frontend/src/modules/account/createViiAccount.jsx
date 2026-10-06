@@ -1,10 +1,10 @@
 import { useAccountCreateForm } from "../../hooks/useAccountCreateForm";
 import ButtonActions from "../../components/buttonActions";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
-const CreateViiAccount = () => {
+const CreateViiAccount = ({ handleClicks }) => {
   const {
     createAccData,
-    MONTHS,
     handleChange,
     handleCreate,
     isLoading,
@@ -13,7 +13,20 @@ const CreateViiAccount = () => {
   return (
     <div className="flex flex-col justify-center items-center gap-2 p-2">
       <h2>{"create-your-vii-account"}</h2>
-      <p>{"one-vii-account-is-all-you-need-to-access-all-vii-services."}</p>
+      <span>
+        <p>{"one-vii-account-is-all-you-need-to-access-all-vii-services."}</p>
+        <p className="flex justify-center items-center gap-1">
+          <span>{"already-have-a-vii-account?"}</span>
+          <p
+            className="flex items-center gap-1 text-blue-700 hover:cursor-pointer hover:underline"
+            onClick={() => handleClicks("sign-in")}
+          >
+            {"sign-in"}
+            <FaArrowUpRightFromSquare className="text-xs" />
+          </p>
+        </p>
+      </span>
+
       <div className="flex flex-col w-lg justify-center gap-2 p-1">
         <div className="flex flex-row justify-center gap-2">
           <input

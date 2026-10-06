@@ -1,9 +1,12 @@
 import ButtonActions from "../../components/buttonActions";
 import CreateViiAccount from "./createViiAccount";
 import SignInAccount from "./signInViiAccount";
+import ViewAccountProfile from "./viiAccountProfileView";
+
 const ViiAccountCaller = ({ title, handleClicks }) => {
   const isCreate = title === "create" ? true : false;
   const isSignIn = title === "sign-in" ? true : false;
+  const isProfilView = title === "view-profile" ? true : false;
   return (
     <div className="flex flex-col min-h-full min-w-full gap-2">
       <div className="flex flex-row justify-between p-2">
@@ -30,10 +33,12 @@ const ViiAccountCaller = ({ title, handleClicks }) => {
       </div>
       <div className="flex flex-col">
         {isCreate ? (
-          <CreateViiAccount />
+          <CreateViiAccount handleClicks={handleClicks} />
         ) : isSignIn ? (
           <SignInAccount />
-        ) : (
+        ) : isProfilView ? (
+          <ViewAccountProfile />) 
+        : (
           <div>
             <h2>{"one-vii-account-for-everything Vii"}</h2>
             <p>
@@ -42,7 +47,7 @@ const ViiAccountCaller = ({ title, handleClicks }) => {
             </p>
             <ButtonActions
               name={"sign-in"}
-              // handleActions={}
+              handleActions={() => handleClicks("sign-in")}
             />
           </div>
         )}
