@@ -1,6 +1,16 @@
 import NavDropDown from "../components/navDropdown";
 import { Link } from "react-router-dom";
 // Reusable Inner Container to keep content aligned across Header, Main, and Footer
+const ContainerItems = ({ header, context, className = "" }) => (
+  <div className={`flex flex-col flex-wrap w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 ${className}`}>
+    {header && (
+        <h3 className="text-2xl font-bold">{header}</h3>
+    )}
+    <div className="mt-2 p-2 text-gray-600">
+        {context}
+    </div>
+  </div>
+);
 const Container = ({ children, className = "" }) => (
   <div className={`w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 ${className}`}>
     {children}
@@ -43,9 +53,15 @@ export default function BaseLayout({ headerMenu = [], footers = [], viilogo, chi
         
             {/* --- MAIN BODY --- */}
             <main className="flex-1 w-full flex flex-col">
-                <Container className="flex-1 flex flex-col">
-                    {children}
-                </Container>
+                {Array.isArray(children) && children.length > 0 &&
+                    children.map((child) => (
+                        <ContainerItems
+                            key={child.id}
+                            header={child.title}
+                            context={child.context}
+                        />
+                    ))
+                }
             </main>
 
             {/* --- FOOTER --- */}
