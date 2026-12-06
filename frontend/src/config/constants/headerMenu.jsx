@@ -64,6 +64,6 @@ export const HEADER_MENUS = [
   {
     name: "search",
     link: "#",
-    icon: <CiSearch size={18}/>,
+    icon: <CiSearch size={16}/>,
   },
 ];

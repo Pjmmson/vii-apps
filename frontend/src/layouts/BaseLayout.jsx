@@ -4,56 +4,64 @@ import { Link } from "react-router-dom";
 const ContainerItems = ({ header, context, className = "" }) => (
   <div className={`flex flex-col flex-wrap w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 ${className}`}>
     {header && (
-        <h3 className="text-2xl font-bold">{header}</h3>
+        <h3 className="text-lg font-semibold">{header}</h3>
     )}
-    <div className="mt-2 p-2 text-gray-600">
+    <div className="mt-2 text-sm p-2 text-gray-600">
         {context}
     </div>
   </div>
 );
+// Reusable Outer Container to keep content aligned across Header, Main, and Footer
 const Container = ({ children, className = "" }) => (
   <div className={`w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 ${className}`}>
-    {children}
+    {children ?? <div className="text-gray-500">Content not available</div>}
   </div>
 );
 
 export default function BaseLayout({ headerMenu = [], footers = [], viilogo, children }) {
     return (
-        <div className="flex flex-col min-h-screen w-full bg-gray-50 text-gray-800 antialiased">
+        <div className="flex flex-col min-h-screen w-full bg-gray-50 text-gray-800">
             {/* --- HEADER --- */}
-            <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm backdrop-blur-md">
-                <Container className="h-12 flex items-center justify-center gap-4">
+            <header className="w-full bg-white sticky top-0 z-50 shadow-sm backdrop-blur-md">
+                <Container className="h-12 flex items-center justify-between gap-4">
                     {/* Logo Section */}
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex gap-3 shrink-0">
                         <Link to={"/"}>
                             <img src={viilogo} alt="vii-logo" className="h-12 w-auto object-contain"/>
                         </Link>
+                        {/* Navigation Links - Fluid spacing, wraps gracefully on intermediate screens */}
+                        <nav className="flex items-center gap-x-4 md:gap-x-8 flex-wrap justify-end">
+                            {headerMenu.map((item, index) => {
+                                if (item.submenu) {
+                                    return <NavDropDown key={index} item={item}/>
+                                }
+                                return (
+                                    <a 
+                                        key={item.id || index} 
+                                        href={item.link || "#"} 
+                                        className="font-semibold text-gray-600 items-center hover:text-black cursor-pointer transition-colors py-2"
+                                    >
+                                        <span className="flex flex-row text-xs items-center gap-1">  
+                                            {item.icon && item.icon}
+                                            <p>{item.name}</p>
+                                        </span>
+                                        {item.dropdowns && ("")}
+                                    </a>
+                                );
+                            })}
+                        </nav>
                     </div>
-                    {/* Navigation Links - Fluid spacing, wraps gracefully on intermediate screens */}
-                    <nav className="flex items-center gap-x-4 md:gap-x-8 flex-wrap justify-end">
-                        {headerMenu.map((item, index) => {
-                            if (item.submenu) {
-                                return <NavDropDown key={index} item={item}/>
-                            }
-                            return (
-                                <a 
-                                    key={item.id || index} 
-                                    href={item.link || "#"} 
-                                    className="font-semibold text-gray-600 hover:text-black cursor-pointer transition-colors py-2"
-                                >
-                                    <span className="flex flex-row text-xs items-center gap-1">{item.name}{item.icon && item.icon}</span>
-                                    {item.dropdowns && ("")}
-                                </a>
-                            );
-                        })}
-                    </nav>
-                    <div className="text-xs justify-end items-end-safe font-semibold text-gray-600 hover:text-black cursor-pointer transition-colors">{"EN-LA"}</div>
+
+                    
+                    <div className="text-xs justify-end items-end-safe font-semibold text-gray-600 hover:text-black cursor-pointer transition-colors">
+                        {"EN-LA"}
+                    </div>
                 </Container>
             </header>
         
             {/* --- MAIN BODY --- */}
             <main className="flex-1 w-full flex flex-col">
-                {Array.isArray(children) && children.length > 0 &&
+                {Array.isArray(children) && children.length > 1 ? (
                     children.map((child) => (
                         <ContainerItems
                             key={child.id}
@@ -61,7 +69,19 @@ export default function BaseLayout({ headerMenu = [], footers = [], viilogo, chi
                             context={child.context}
                         />
                     ))
-                }
+                ) : Array.isArray(children) && children.length === 1 ? (
+                    <Container>
+                        {children[0]}
+                    </Container>
+                ) : typeof children === "object" && children !== null ? (
+                    <Container>
+                        {children}
+                    </Container>
+                ) : typeof children === "string" ? (
+                    <div className="text-gray-500">{children}</div>
+                ) : (
+                    <div className="text-gray-500">{"content-not-available"}</div>
+                )}
             </main>
 
             {/* --- FOOTER --- */}

@@ -29,7 +29,7 @@ export default function NavDropDown ({ item }) {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="flex items-center gap-1 py-2 text-xs font-extralight text-gray-600 transition-colors hover:text-black hover:underline focus:outline-none"
+                className="flex items-center gap-1 py-2 text-sm font-extralight text-gray-600 transition-colors hover:text-black hover:underline focus:outline-none"
                 aria-expanded={isOpen}
                 aria-haspopup="menu"
             >
@@ -54,14 +54,14 @@ export default function NavDropDown ({ item }) {
 
             {isOpen && (
                 <div
-                    className="absolute left-0 mt-2 w-56 rounded-lg border border-gray-100 bg-white py-2 shadow-xl"
+                    className="absolute text-left left-0 mt-2 w-46 border border-gray-100 bg-white py-2 shadow-xl"
                     role="menu"
                 >
                     {submenu.map((subItem, index) => (
                         <a
                             key={subItem?.name || index}
                             href={subItem?.link || "#"}
-                            className="block px-4 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-50 hover:text-black hover:underline"
+                            className="block px-2 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-100 hover:text-black hover:underline"
                             onClick={() => setIsOpen(false)}
                             role="menuitem"
                         >
