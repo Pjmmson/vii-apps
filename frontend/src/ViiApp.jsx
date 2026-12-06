@@ -4,7 +4,7 @@ import { lazy, Suspense } from "react";
 // Main
 const MainPage = lazy(() => import("./modules/ViiPages"));
 // Products
-const ProductAgriculture = lazy(() => import("./modules/productsvii/agriculture/agricultureMain"));
+const ProductWaste = lazy(() => import("./modules/productsvii/waste/wasteMain"));
 const ProductEnvironment = lazy(() => import("./modules/productsvii/environments/environmentMain"));
 const ProductHealthcare = lazy(() => import("./modules/productsvii/healthcare/healtcareMain"));
 // vii models
@@ -29,7 +29,7 @@ function ViiApp() {
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<MainPage />} />
-        <Route path="/agriculture" element={<ProductAgriculture />} />
+        <Route path="/waste" element={<ProductWaste />} />
         <Route path="/environment" element={<ProductEnvironment />} />
         <Route path="/healthcare" element={<ProductHealthcare />} />
         <Route path="/vii-classifier" element={<ViiClassifierMain />} />

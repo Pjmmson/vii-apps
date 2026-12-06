@@ -6,8 +6,8 @@ export const HEADER_MENUS = [
     link: "#",
     submenu: [
       {
-        name: "agriculture-assistant",
-        link: "/agriculture"
+        name: "waste-assistant",
+        link: "/waste"
       },
       {
         name: "healthcare-assistant",
