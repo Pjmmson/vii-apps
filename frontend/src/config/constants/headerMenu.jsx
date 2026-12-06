@@ -34,7 +34,7 @@ export const HEADER_MENUS = [
     ]
   },
   {
-    name: "vii-models",
+    name: "vii-labs",
     link: "#",
     submenu: [
       {

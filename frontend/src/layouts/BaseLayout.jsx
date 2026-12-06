@@ -57,7 +57,7 @@ export default function BaseLayout({ headerMenu = [], footers = [], viilogo, chi
                     <a 
                         key={item.id || index} 
                         href={item.link || "#"} 
-                        className="text-xs font-semibold hover:text-white transition-colors"
+                        className="text-xs font-semibold hover:text-white transition-colors hover:underline"
                     >
                         {item.name}
                     </a>

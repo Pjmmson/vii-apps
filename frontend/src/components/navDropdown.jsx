@@ -29,15 +29,14 @@ export default function NavDropDown ({ item }) {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="flex items-center gap-1 py-2 text-xs font-extralight text-gray-600 transition-colors hover:text-black focus:outline-none"
+                className="flex items-center gap-1 py-2 text-xs font-extralight text-gray-600 transition-colors hover:text-black hover:underline focus:outline-none"
                 aria-expanded={isOpen}
                 aria-haspopup="menu"
             >
                 {item?.name}
-
                 <svg
                     className={`h-4 w-4 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
+                        isOpen ? "" : "rotate-180"
                     }`}
                     fill="none"
                     stroke="currentColor"
@@ -62,7 +61,7 @@ export default function NavDropDown ({ item }) {
                         <a
                             key={subItem?.name || index}
                             href={subItem?.link || "#"}
-                            className="block px-4 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-50 hover:text-black"
+                            className="block px-4 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-50 hover:text-black hover:underline"
                             onClick={() => setIsOpen(false)}
                             role="menuitem"
                         >
